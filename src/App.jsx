@@ -24,7 +24,7 @@ function parseBattery(raw) {
       if (val) level = parseInt(val, 10);
     }
   });
-  return level; 
+  return level;
 }
 
 export default function App() {
@@ -58,7 +58,7 @@ export default function App() {
         if (!prevSelected) {
           return deviceData.length > 0 ? deviceData[0] : null;
         }
-        
+
         // Check if the previously selected device is still in the list
         const stillConnected = deviceData.some((d) => d.id === prevSelected.id);
         if (stillConnected) {
@@ -76,8 +76,7 @@ export default function App() {
 
   useEffect(() => {
     loadDevices();
-    // Poll for device changes every 3 seconds to detect disconnections
-    const interval = setInterval(loadDevices, 3000);
+    const interval = setInterval(loadDevices, 2000);
     return () => clearInterval(interval);
   }, [loadDevices]);
 

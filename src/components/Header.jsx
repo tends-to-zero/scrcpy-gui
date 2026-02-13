@@ -1,26 +1,27 @@
 import { Play, Save } from 'lucide-react';
 import React, { useState } from 'react';
 import { invoke } from "@tauri-apps/api/core";
+import { buildScrcpyCommand } from '../lib/optionsData';
 
-const Header = ({ selectedDevice }) => {
+const Header = ({ selectedDevice, scrcpyOptions = [], settings = {} }) => {
     const [mirroring, setMirroring] = useState(false);
-    const [output, setOutput] = useState('');
 
     const handleStartMirroring = async () => {
         if (!selectedDevice) {
-            setOutput("No device selected");
             return;
         }
 
         setMirroring(true);
-        setOutput("Starting mirroring...");
 
         try {
-            const result = await invoke("start_scrcpy", { deviceId: selectedDevice.id });
-            setOutput(result);
+            const flags = buildScrcpyCommand(settings, scrcpyOptions);
+
+            await invoke("start_scrcpy", {
+                deviceId: selectedDevice.id,
+                options: flags
+            });
         } catch (err) {
             console.error(err);
-            setOutput("Failed to start mirroring");
         } finally {
             setMirroring(false);
         }
@@ -36,21 +37,14 @@ const Header = ({ selectedDevice }) => {
             </div>
 
             <div className='flex flex-col sm:flex-row gap-2 w-full sm:w-auto'>
-                <button className='bg-foreground px-4 sm:px-5 py-2 rounded-lg hover:bg-opacity-80 transition text-sm font-medium'>
-                    <div className='flex gap-2 items-center justify-center'>
-                        <Save size={14} />
-                        <h1>Save Profile</h1>
-                    </div>
-                </button>
-
                 <button
-                    className={`bg-primary px-4 sm:px-5 py-2 rounded-lg hover:bg-opacity-80 transition text-sm font-medium ${mirroring ? 'opacity-70 cursor-not-allowed' : ''}`}
+                    className={`bg-primary px-6 sm:px-8 py-2.5 rounded-lg hover:bg-opacity-90 hover:scale-105 active:scale-95 hover:brightness-110 shadow-lg hover:shadow-primary/20 transition-all duration-200 text-sm font-semibold text-white ${mirroring ? 'opacity-70 cursor-not-allowed' : ''}`}
                     onClick={handleStartMirroring}
                     disabled={mirroring}
                 >
                     <div className='flex gap-2 items-center justify-center'>
-                        <Play size={14} />
-                        <h1>{mirroring ? "Starting..." : "Start Mirroring"}</h1>
+                        <Play size={16} fill="currentColor" />
+                        <span>{mirroring ? "Starting..." : "Start Mirroring"}</span>
                     </div>
                 </button>
             </div>

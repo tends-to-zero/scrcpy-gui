@@ -1,4 +1,4 @@
-use std::process::{Command, Stdio};
+use std::process::Command;
 
 #[tauri::command]
 fn adb_list_devices() -> String {
@@ -11,11 +11,19 @@ fn adb_list_devices() -> String {
 }
 
 #[tauri::command]
-fn start_scrcpy(device_id: String) -> String {
-    let result = Command::new("scrcpy")
-        .args(["-s", &device_id])
-        .stdout(Stdio::null()) 
-        .stderr(Stdio::null())
+fn start_scrcpy(device_id: String, options: Vec<String>) -> String {
+    let mut cmd = Command::new("scrcpy");
+    cmd.args(["-s", &device_id]);
+    
+    // Add all selected options
+    for option in &options {
+        cmd.arg(option);
+    }
+    
+    // Use null to silence terminal logs
+    let result = cmd
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
         .spawn();
 
     match result {
@@ -55,8 +63,6 @@ fn adb_connect(ip: String, port: String) -> String {
 
     String::from_utf8_lossy(&output.stdout).to_string()
 }
-
-
 
 pub fn run() {
     tauri::Builder::default()

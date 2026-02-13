@@ -29,6 +29,7 @@ const Wireless = () => {
         }
     }
 
+
     return (
         <div className='w-full bg-foreground rounded-lg p-3 md:p-4'>
             <div className='flex gap-3 items-center mb-5'>
@@ -46,8 +47,8 @@ const Wireless = () => {
                         value={ip}
                         onChange={e => setIp(e.target.value)}
                     />
-                    <input 
-                        className='bg-background w-full md:w-20 p-2 md:p-2.5 rounded-lg text-xs md:text-sm' 
+                    <input
+                        className='bg-background w-full md:w-20 p-2 md:p-2.5 rounded-lg text-xs md:text-sm'
                         placeholder='5555'
                         name='port'
                         value={port}
@@ -58,17 +59,11 @@ const Wireless = () => {
 
             <div className='flex flex-col md:flex-row gap-2 mb-4'>
                 <button
-                    className='bg-primary/30 px-3 md:px-4 py-2 rounded-lg text-xs md:text-sm font-medium hover:bg-primary/40 transition w-full md:w-auto'
+                    className='bg-primary/30 px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/40 hover:scale-105 active:scale-95 hover:brightness-110 transition-all duration-200 w-full md:w-auto border border-primary/20'
                     onClick={oneConnectPress}
                     disabled={loading}
                 >
                     {loading ? "Connecting..." : "Connect IP"}
-                </button>
-                <button
-                    className='bg-background px-3 md:px-4 py-2 rounded-lg text-xs md:text-sm font-medium hover:bg-foreground transition w-full md:w-auto'
-                    onClick={() => setOutput("QR scan not implemented yet")}
-                >
-                    Scan QR
                 </button>
             </div>
 
